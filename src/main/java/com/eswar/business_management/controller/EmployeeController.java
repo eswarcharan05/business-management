@@ -80,4 +80,11 @@ public class EmployeeController {
 
         return ResponseEntity.noContent().build();
     }
+
+    @GetMapping("/search")
+    public List<EmployeeResponseDTO> searchEmployees(
+            @RequestParam String firstName) {
+
+        return employeeService.searchEmployeesByFirstName(firstName);
+    }
 }

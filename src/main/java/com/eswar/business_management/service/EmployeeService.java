@@ -74,6 +74,13 @@ public class EmployeeService {
         return convertToResponseDTO(employee);
     }
 
+    public List<EmployeeResponseDTO> searchEmployeesByFirstName(String firstName){
+        List<Employee> employees = employeeRepository.findByFirstNameContainingIgnoreCase(firstName);
+        return employees.stream()
+                .map(this::convertToResponseDTO)
+                .toList();
+    }
+
     // UPDATE employee
     public EmployeeResponseDTO updateEmployee(
             Long id, EmployeeRequestDTO request) {
