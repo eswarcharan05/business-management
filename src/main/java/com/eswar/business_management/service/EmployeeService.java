@@ -109,7 +109,13 @@ public class EmployeeService {
             int size,
             String sortBy,
             String direction) {
+        if (page < 0) {
+            throw new IllegalArgumentException("Page number cannot be negative");
+        }
 
+        if (size <= 0 || size > 100) {
+            throw new IllegalArgumentException("Page size must be between 1 and 100");
+        }
         Sort sort = direction.equalsIgnoreCase("desc") ? Sort.by(sortBy).descending() : Sort.by(sortBy).ascending();
 
         Pageable pageable = PageRequest.of(page, size, sort);
