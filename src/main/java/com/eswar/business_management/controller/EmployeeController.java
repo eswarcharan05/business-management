@@ -87,4 +87,17 @@ public class EmployeeController {
 
         return employeeService.searchEmployeesByFirstName(firstName);
     }
+
+    @GetMapping("/search/department")
+    public List<EmployeeResponseDTO> searchEmployeesByDepartment(
+            @RequestParam String department) {
+
+        return employeeService.searchEmployeesByDepartment(department);
+    }
+    @GetMapping("/search/email")
+    public List<EmployeeResponseDTO> searchEmployeesByEmail(
+            @RequestParam String email) {
+
+        return employeeService.searchEmployeesByEmail(email);
+    }
 }

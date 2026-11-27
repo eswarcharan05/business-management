@@ -74,12 +74,7 @@ public class EmployeeService {
         return convertToResponseDTO(employee);
     }
 
-    public List<EmployeeResponseDTO> searchEmployeesByFirstName(String firstName){
-        List<Employee> employees = employeeRepository.findByFirstNameContainingIgnoreCase(firstName);
-        return employees.stream()
-                .map(this::convertToResponseDTO)
-                .toList();
-    }
+
 
     // UPDATE employee
     public EmployeeResponseDTO updateEmployee(
@@ -129,5 +124,30 @@ public class EmployeeService {
 
         return employeeRepository.findAll(pageable)
                 .map(this::convertToResponseDTO);
+    }
+    public List<EmployeeResponseDTO> searchEmployeesByFirstName(String firstName){
+        List<Employee> employees = employeeRepository.findByFirstNameContainingIgnoreCase(firstName);
+        return employees.stream()
+                .map(this::convertToResponseDTO)
+                .toList();
+    }
+    public List<EmployeeResponseDTO> searchEmployeesByDepartment(String department) {
+
+        List<Employee> employees =
+                employeeRepository.findByDepartmentIgnoreCase(department);
+
+        return employees.stream()
+                .map(this::convertToResponseDTO)
+                .toList();
+    }
+
+    public List<EmployeeResponseDTO> searchEmployeesByEmail(String email) {
+
+        List<Employee> employees =
+                employeeRepository.findByEmailContainingIgnoreCase(email);
+
+        return employees.stream()
+                .map(this::convertToResponseDTO)
+                .toList();
     }
 }
