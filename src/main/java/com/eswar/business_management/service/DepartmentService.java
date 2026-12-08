@@ -4,6 +4,7 @@ package com.eswar.business_management.service;
 import com.eswar.business_management.dto.DepartmentRequestDTO;
 import com.eswar.business_management.dto.DepartmentResponseDTO;
 import com.eswar.business_management.entity.Department;
+import com.eswar.business_management.exception.DepartmentNotFoundException;
 import com.eswar.business_management.repository.DepartmentRepository;
 
 import lombok.RequiredArgsConstructor;
@@ -51,8 +52,9 @@ public class DepartmentService {
 
         Department department = departmentRepository.findById(id)
                 .orElseThrow(() ->
-                        new RuntimeException("Department not found with ID: " + id));
-
+                        new DepartmentNotFoundException(
+                                "Department not found with ID: " + id
+                        ));
         return new DepartmentResponseDTO(
                 department.getId(),
                 department.getName()
