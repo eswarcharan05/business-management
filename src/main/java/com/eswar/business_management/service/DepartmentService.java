@@ -5,6 +5,7 @@ import com.eswar.business_management.dto.DepartmentRequestDTO;
 import com.eswar.business_management.dto.DepartmentResponseDTO;
 import com.eswar.business_management.entity.Department;
 import com.eswar.business_management.exception.DepartmentNotFoundException;
+import com.eswar.business_management.exception.DuplicateDepartmentException;
 import com.eswar.business_management.repository.DepartmentRepository;
 
 import lombok.RequiredArgsConstructor;
@@ -23,7 +24,11 @@ public class DepartmentService {
 
     @Transactional
     public DepartmentResponseDTO createDepartment(DepartmentRequestDTO request) {
-
+        if (departmentRepository.existsByNameIgnoreCase(request.getName())) {
+            throw new DuplicateDepartmentException(
+                    "Department already exists: " + request.getName()
+            );
+        }
         Department department = new Department();
         department.setName(request.getName());
 
