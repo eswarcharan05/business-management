@@ -3,6 +3,7 @@ package com.eswar.business_management.controller;
 
 import com.eswar.business_management.dto.EmployeeRequestDTO;
 import com.eswar.business_management.dto.EmployeeResponseDTO;
+import com.eswar.business_management.dto.PageResponseDTO;
 import com.eswar.business_management.service.EmployeeService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -10,6 +11,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.data.domain.Page;
+import com.eswar.business_management.dto.PageResponseDTO;
 
 import java.util.List;
 
@@ -31,14 +33,16 @@ public class EmployeeController {
     }
 
     @GetMapping
-    public Page<EmployeeResponseDTO> getAllEmployees(
-            @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "5") int size,
+    public PageResponseDTO<EmployeeResponseDTO> getAllEmployees(
+            @RequestParam(defaultValue = "0") int pageNumber,
+            @RequestParam(defaultValue = "5") int pageSize,
             @RequestParam(defaultValue = "id") String sortBy,
             @RequestParam(defaultValue = "asc") String direction) {
 
-        return employeeService.getAllEmployees(
-                page, size, sortBy, direction);
+        Page<EmployeeResponseDTO> page =employeeService.getAllEmployees(pageNumber, pageSize, sortBy, direction);
+
+        return new PageResponseDTO<>(page);
+
     }
 
     @GetMapping("/{id}")

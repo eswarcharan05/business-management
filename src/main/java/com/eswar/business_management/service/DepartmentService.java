@@ -1,10 +1,14 @@
 
 package com.eswar.business_management.service;
 
+import com.eswar.business_management.dto.DepartmentRequestDTO;
+import com.eswar.business_management.dto.DepartmentResponseDTO;
 import com.eswar.business_management.entity.Department;
 import com.eswar.business_management.repository.DepartmentRepository;
+
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -14,17 +18,44 @@ public class DepartmentService {
 
     private final DepartmentRepository departmentRepository;
 
-    public Department createDepartment(Department department) {
-        return departmentRepository.save(department);
+
+
+    @Transactional
+    public DepartmentResponseDTO createDepartment(DepartmentRequestDTO request) {
+
+        Department department = new Department();
+        department.setName(request.getName());
+
+        Department savedDepartment = departmentRepository.save(department);
+
+        return new DepartmentResponseDTO(
+                savedDepartment.getId(),
+                savedDepartment.getName()
+        );
     }
 
-    public List<Department> getAllDepartments() {
-        return departmentRepository.findAll();
+    @Transactional(readOnly = true)
+    public List<DepartmentResponseDTO> getAllDepartments() {
+
+        return departmentRepository.findAll()
+                .stream()
+                .map(department -> new DepartmentResponseDTO(
+                        department.getId(),
+                        department.getName()
+                ))
+                .toList();
     }
 
-    public Department getDepartmentById(Long id) {
-        return departmentRepository.findById(id)
+    @Transactional(readOnly = true)
+    public DepartmentResponseDTO getDepartmentById(Long id) {
+
+        Department department = departmentRepository.findById(id)
                 .orElseThrow(() ->
                         new RuntimeException("Department not found with ID: " + id));
+
+        return new DepartmentResponseDTO(
+                department.getId(),
+                department.getName()
+        );
     }
 }
